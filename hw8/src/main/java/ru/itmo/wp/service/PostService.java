@@ -17,4 +17,8 @@ public class PostService {
     public List<Post> findAll() {
         return postRepository.findAllByOrderByCreationTimeDesc();
     }
+
+    public Post findByPostId(Long id) {
+        return postRepository.findByIdOrderByCreationTimeDesc(id);
+    }
 }

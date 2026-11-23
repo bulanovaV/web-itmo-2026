@@ -7,6 +7,7 @@ import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import java.util.Date;
+import java.util.List;
 
 /** @noinspection unused*/
 @Entity
@@ -30,6 +31,9 @@ public class Post {
     @Size(min = 1, max = 65000)
     @Lob
     private String text;
+
+    @OneToMany(mappedBy = "post")
+    private List<Comment> comments;
 
     @CreationTimestamp
     private Date creationTime;
