@@ -91,3 +91,18 @@
     color: var(--error-color);
     font-size: 0.75rem;
 }
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.tag {
+    background-color: #eeeeee;
+    color: #555555;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 14px;
+}

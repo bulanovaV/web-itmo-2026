@@ -92,6 +92,13 @@
         <a href="/post/${post.id}">${post.title}</a>
         <div class="information">By ${post.user.login}, ${post.creationTime}</div>
         <div class="body">${post.text}</div>
+        <#if post.tags?has_content>
+            <div class="tags">
+                <#list post.tags as tag>
+                    <span class="tag">#${tag.name}</span>
+                </#list>
+            </div>
+        </#if>
         <ul class="attachment">
             <li>Announcement of <a href="#">Codeforces Round #510 (Div. 1)</a></li>
             <li>Announcement of <a href="#">Codeforces Round #510 (Div. 2)</a></li>
