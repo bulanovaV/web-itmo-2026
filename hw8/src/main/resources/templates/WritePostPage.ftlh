@@ -1,4 +1,5 @@
 <#-- @ftlvariable name="post" type="ru.itmo.wp.domain.Post" -->
+<#-- @ftlvariable name="post" type="ru.itmo.wp.form.PostCredentials" -->
 
 <#import "/spring.ftl" as spring>
 <#import "commons.ftlh" as c>
@@ -26,6 +27,16 @@
                         <textarea id="text" name="text">${post.text!}</textarea>
                     </div>
                     <@c.error "post.text"/>
+                </div>
+                <div class="field">
+                    <div class="name">
+                        <label for="tagsText">Tags</label>
+                    </div>
+                    <div class="value">
+                        <textarea id="tagsText" name="tagsText"
+                                  placeholder="first second third">${post.tagsText!}</textarea>
+                    </div>
+                    <@c.error "post.tags*"/>
                 </div>
                 <div class="button-field">
                     <input type="submit" value="Write">

@@ -8,7 +8,9 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import ru.itmo.wp.domain.Post;
 import ru.itmo.wp.domain.Role;
+import ru.itmo.wp.form.PostCredentials;
 import ru.itmo.wp.security.AnyRole;
+import ru.itmo.wp.service.TagService;
 import ru.itmo.wp.service.UserService;
 
 import javax.servlet.http.HttpSession;
@@ -17,25 +19,37 @@ import javax.validation.Valid;
 @Controller
 public class WritePostPage extends Page {
     private final UserService userService;
+    private final TagService tagService;
 
-    public WritePostPage(UserService userService) {
+    public WritePostPage(UserService userService, TagService tagService) {
         this.userService = userService;
+        this.tagService = tagService;
     }
 
     @AnyRole({Role.Name.WRITER, Role.Name.ADMIN})
     @GetMapping("/writePost")
     public String writePostGet(Model model) {
-        model.addAttribute("post", new Post());
+        model.addAttribute("post", new PostCredentials());
         return "WritePostPage";
     }
 
     @AnyRole({Role.Name.WRITER, Role.Name.ADMIN})
     @PostMapping("/writePost")
-    public String writePostPost(@Valid @ModelAttribute("post") Post post,
-                                BindingResult bindingResult,
-                                HttpSession httpSession) {
+    public String writePostPost(
+            @Valid @ModelAttribute("post") PostCredentials credentials,
+            BindingResult bindingResult,
+            HttpSession httpSession) {
+
         if (bindingResult.hasErrors()) {
             return "WritePostPage";
+        }
+
+        Post post = new Post();
+        post.setTitle(credentials.getTitle());
+        post.setText(credentials.getText());
+
+        for (String name : credentials.getTags()) {
+            post.getTags().add(tagService.findOrCreateTag(name));
         }
 
         userService.writePost(getUser(httpSession), post);
