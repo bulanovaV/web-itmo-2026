@@ -107,7 +107,7 @@
     font-size: 14px;
 }
 
-.body,
-.comment p {
+.post-text,
+.comment p{
     white-space: pre-wrap;
 }

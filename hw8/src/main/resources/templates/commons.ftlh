@@ -91,7 +91,7 @@
     <article>
         <a href="/post/${post.id}">${post.title}</a>
         <div class="information">By ${post.user.login}, ${post.creationTime}</div>
-        <div class="body">${post.text}</div>
+        <div class="body post-text">${post.text}</div>
         <#if post.tags?has_content>
             <div class="tags">
                 <#list post.tags as tag>
