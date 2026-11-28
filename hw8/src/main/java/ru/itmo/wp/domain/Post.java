@@ -46,6 +46,7 @@ public class Post {
             inverseJoinColumns = @JoinColumn(name = "tag_id"),
             uniqueConstraints = @UniqueConstraint(columnNames = {"post_id", "tag_id"})
     )
+    @OrderBy("id ASC")
     private Set<Tag> tags = new LinkedHashSet<>();
 
     public List<Comment> getComments() {
