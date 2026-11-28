@@ -6,10 +6,7 @@ import javax.persistence.*;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
-import java.util.Date;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 /**
  * @noinspection unused
@@ -46,9 +43,10 @@ public class Post {
     @JoinTable(
             name = "post_tag",
             joinColumns = @JoinColumn(name = "post_id"),
-            inverseJoinColumns = @JoinColumn(name = "tag_id")
+            inverseJoinColumns = @JoinColumn(name = "tag_id"),
+            uniqueConstraints = @UniqueConstraint(columnNames = {"post_id", "tag_id"})
     )
-    private Set<Tag> tags = new HashSet<>();;
+    private Set<Tag> tags = new LinkedHashSet<>();
 
     public List<Comment> getComments() {
         return comments;

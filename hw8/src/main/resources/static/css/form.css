@@ -106,3 +106,8 @@
     border-radius: 5px;
     font-size: 14px;
 }
+
+.body,
+.comment p {
+    white-space: pre-wrap;
+}
