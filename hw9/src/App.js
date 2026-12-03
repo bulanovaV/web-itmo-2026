@@ -33,7 +33,7 @@ function App({users: usersData, postsData}) {
     const getPage = useCallback((page) => {
         switch (page) {
             case 'index':
-                return (<Index/>)
+                return (<Index posts={posts}/>)
             case 'enter':
                 return (<Enter users={users} setUser={setUser} setPage={setPage}/>)
             case 'writePost':
@@ -44,7 +44,7 @@ function App({users: usersData, postsData}) {
                 return (<Users users={users}/>)
 
         }
-    }, [users, createPost, registerUser])
+    }, [users, posts, createPost, registerUser])
 
     return (
         <div className="App">
