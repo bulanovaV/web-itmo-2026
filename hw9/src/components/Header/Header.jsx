@@ -10,6 +10,12 @@ const Header = ({user, setUser, setPage}) => {
             <Translations/>
             <EnterOrRegister user={user} setUser={setUser} setPage={setPage}/>
             <Navigation user={user} setPage={setPage}/>
+            {user ? (
+                <div>
+                    <div>Name: {user.name}</div>
+                    <div>Login: {user.login}</div>
+                </div>
+            ) : null}
         </header>
     );
 };
