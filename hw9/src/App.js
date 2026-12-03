@@ -1,4 +1,5 @@
 import './App.css';
+import PostPage from "./components/Middle/Main/Post/PostPage";
 import Users from "./components/Middle/Main/Users/Users";
 import Register from "./components/Middle/Main/Register/Register";
 import Enter from "./components/Middle/Main/Enter/Enter";
@@ -15,6 +16,7 @@ function App({users: usersData, postsData}) {
     const [page, setPage] = useState('index')
     const [posts, setPosts] = useState(postsData)
     const [users, setUsers] = useState(usersData)
+    const [postId, setPostId] = useState(null)
 
     const createPost = useCallback((post) => {
         setPosts((posts) => {
@@ -30,21 +32,30 @@ function App({users: usersData, postsData}) {
         })
     }, [])
 
+    const openPost = useCallback((id) => {
+        setPostId(id)
+        setPage('post')
+    }, [])
+
     const getPage = useCallback((page) => {
         switch (page) {
             case 'index':
-                return (<Index posts={posts}/>)
+                return (<Index posts={posts} openPost={openPost}/>)
             case 'enter':
                 return (<Enter users={users} setUser={setUser} setPage={setPage}/>)
             case 'writePost':
                 return (<WritePost createPost={createPost} setPage={setPage}/>)
             case 'register':
                 return (<Register users={users} registerUser={registerUser} setPage={setPage}/>)
-             case 'users':
+            case 'users':
                 return (<Users users={users}/>)
-
+            case 'post':
+                return (<PostPage
+                    post={posts.find((post) => post.id === postId)}
+                    openPost={openPost}
+                />)
         }
-    }, [users, posts, createPost, registerUser])
+    }, [users, posts, createPost, registerUser, openPost, postId])
 
     return (
         <div className="App">
@@ -52,6 +63,7 @@ function App({users: usersData, postsData}) {
             <Middle
                 posts={posts}
                 page={getPage(page)}
+                openPost={openPost}
             />
             <Footer usersCount={users.length} postsCount={posts.length}/>
         </div>

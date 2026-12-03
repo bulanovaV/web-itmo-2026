@@ -3,7 +3,16 @@ export const data = {
         {
             id: 1,
             title: 'Post 1',
-            text: 'abracadabra'
+            text: 'abracadabra',
+            comments: [
+                {
+                    id: 1,
+                    text: "kaiodjias",
+                    user: {
+                        login: "ivan"
+                    }
+                }
+            ]
         },
         {
             id: 2,
