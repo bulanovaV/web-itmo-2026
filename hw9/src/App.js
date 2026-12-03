@@ -37,6 +37,16 @@ function App({users: usersData, postsData}) {
         setPage('post')
     }, [])
 
+    const createComment = useCallback((postId, comment) => {
+        const post = posts.find(post => post.id === postId)
+        if (!post.comments) {
+            post.comments = []
+        }
+        comment.id = post.comments.length + 1
+        post.comments.push(comment)
+        setPosts([...posts])
+    }, [posts])
+
     const getPage = useCallback((page) => {
         switch (page) {
             case 'index':
@@ -53,9 +63,12 @@ function App({users: usersData, postsData}) {
                 return (<PostPage
                     post={posts.find((post) => post.id === postId)}
                     openPost={openPost}
+                    createComment={createComment}
+                    user={user}
                 />)
+
         }
-    }, [users, posts, createPost, registerUser, openPost, postId])
+    }, [users, posts, createPost, registerUser, openPost, postId,  createComment, user])
 
     return (
         <div className="App">

@@ -1,8 +1,7 @@
 import React from 'react';
 import Post from "../Post/Post";
 
-const PostPage = ({post, openPost}) => {
-
+const PostPage = ({post, openPost, createComment, user}) => {
     return (
         <div>
             <Post post={post} openPost={openPost}/>
@@ -13,6 +12,16 @@ const PostPage = ({post, openPost}) => {
                     <div>{comment.user.login}: {comment.text}</div>
                 </div>
             ))}
+            {user && (
+                <form onSubmit={(event) => {
+                    event.preventDefault()
+                    createComment(post.id, {text: event.target.comment.value, user: user})
+                    event.target.reset()
+                }}>
+                    <textarea name="comment" required/>
+                    <input type="submit" value="Write"/>
+                </form>
+            )}
         </div>
     );
 };
