@@ -1,4 +1,5 @@
 import './App.css';
+import Users from "./components/Middle/Main/Users/Users";
 import Register from "./components/Middle/Main/Register/Register";
 import Enter from "./components/Middle/Main/Enter/Enter";
 import WritePost from "./components/Middle/Main/WritePost/WritePost";
@@ -39,6 +40,9 @@ function App({users: usersData, postsData}) {
                 return (<WritePost createPost={createPost} setPage={setPage}/>)
             case 'register':
                 return (<Register users={users} registerUser={registerUser} setPage={setPage}/>)
+             case 'users':
+                return (<Users users={users}/>)
+
         }
     }, [users, createPost, registerUser])
 
